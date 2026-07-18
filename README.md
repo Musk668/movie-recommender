@@ -1,6 +1,6 @@
 # 基于协同过滤的电影推荐系统
 
-MovieLens 数据集 + User-based CF + Item-based CF，纯 Python 实现，适合 AI 方向实习简历。
+MovieLens 数据集 + User-based CF + Item-based CF
 
 ## 项目概述
 
@@ -54,10 +54,6 @@ MovieLens 数据集 + User-based CF + Item-based CF，纯 Python 实现，适合
 3. 返回相似度最高的 N 部电影
 ```
 
-### 为什么用余弦相似度而不是皮尔逊？
-
-两者在"先中心化再算余弦"时是等价的。我们选用余弦相似度因为计算效率更高、更直观。
-
 ## 项目结构
 
 ```
@@ -79,12 +75,6 @@ movie-recommender/
 
 ### 1. 环境准备
 
-```bash
-# 确保 Python 3.9+ 已安装
-python --version
-
-# 克隆项目或直接进入项目目录
-cd movie-recommender
 ```
 
 ### 2. 创建虚拟环境（推荐）
