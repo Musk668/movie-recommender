@@ -1,0 +1,250 @@
+/* ==========================================================
+   电影推荐系统 — 样式表
+   ========================================================== */
+
+/* ---- Reset & Base ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f0f2f5;
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---- Header ---- */
+header {
+    background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+    color: #fff;
+    padding: 28px 20px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    opacity: 0.75;
+    margin-top: 6px;
+}
+
+.stats-bar {
+    margin-top: 12px;
+    font-size: 0.82rem;
+    background: rgba(255,255,255,0.12);
+    display: inline-block;
+    padding: 4px 16px;
+    border-radius: 20px;
+    color: #ccc;
+}
+
+/* ---- Tabs ---- */
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin: 20px auto 0;
+    max-width: 800px;
+    padding: 0 16px;
+}
+
+.tab {
+    flex: 1;
+    max-width: 300px;
+    padding: 12px 20px;
+    border: none;
+    background: #fff;
+    color: #555;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border-radius: 8px 8px 0 0;
+    transition: all 0.2s;
+    font-weight: 500;
+}
+
+.tab:hover {
+    background: #e8eef5;
+}
+
+.tab.active {
+    background: #fff;
+    color: #0f3460;
+    font-weight: 700;
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+}
+
+/* ---- Panels ---- */
+.panel {
+    display: none;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+.panel.active { display: block; }
+
+/* ---- Cards ---- */
+.card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.card h2 { font-size: 1.15rem; color: #1a1a2e; margin-bottom: 10px; }
+.card h3 { font-size: 1.05rem; color: #0f3460; margin-bottom: 14px; }
+
+/* ---- Form ---- */
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+}
+
+.form-row label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.form-row label span {
+    font-size: 0.8rem;
+    color: #777;
+    font-weight: 500;
+}
+
+.form-row input {
+    padding: 8px 12px;
+    border: 1px solid #d0d5dd;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    width: 160px;
+    transition: border-color 0.2s;
+}
+
+.form-row input:focus {
+    outline: none;
+    border-color: #0f3460;
+    box-shadow: 0 0 0 3px rgba(15,52,96,0.1);
+}
+
+.form-row input[type="text"] { width: 240px; }
+
+.btn-primary {
+    padding: 8px 24px;
+    background: #0f3460;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn-primary:hover { background: #1a4a7a; }
+.btn-primary:active { transform: scale(0.97); }
+.btn-primary:disabled { background: #aaa; cursor: not-allowed; }
+
+/* ---- Movie Grid ---- */
+.movie-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+.movie-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    background: #f8fafc;
+    border-radius: 10px;
+    border-left: 4px solid #0f3460;
+    transition: background 0.2s;
+}
+
+.movie-card:hover { background: #eef3f8; }
+
+.movie-rank {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #0f3460;
+    min-width: 32px;
+    text-align: center;
+}
+
+.movie-info { flex: 1; }
+
+.movie-info .movie-title {
+    font-weight: 600;
+    font-size: 1rem;
+    color: #1a1a2e;
+}
+
+.movie-info .movie-genres {
+    font-size: 0.8rem;
+    color: #888;
+    margin-top: 2px;
+}
+
+.movie-score {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #e67e22;
+    min-width: 60px;
+    text-align: right;
+}
+
+.movie-score .label {
+    font-size: 0.7rem;
+    color: #999;
+    font-weight: 400;
+}
+
+/* ---- Rating stars (compact) ---- */
+.rating-stars {
+    color: #f0c040;
+    font-size: 0.85rem;
+    margin-left: 4px;
+}
+
+/* ---- Empty / Error / Loading ---- */
+.empty-state, .error-state, .loading-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+}
+
+.error-state { color: #d63031; }
+
+/* ---- Footer ---- */
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 0.8rem;
+    color: #aaa;
+    margin-top: auto;
+}
+
+/* ---- Responsive ---- */
+@media (min-width: 600px) {
+    .movie-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    header h1 { font-size: 1.3rem; }
+    .form-row input { width: 100%; }
+    .form-row input[type="text"] { width: 100%; }
+}

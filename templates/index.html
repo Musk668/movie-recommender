@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电影推荐系统 — 基于协同过滤</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>基于协同过滤的电影推荐系统</h1>
+        <p class="subtitle">MovieLens 数据集 | User-based CF + Item-based CF</p>
+        <div id="stats" class="stats-bar">正在加载数据集统计...</div>
+    </header>
+
+    <main>
+        <!-- ======== Tab 切换 ======== -->
+        <nav class="tabs">
+            <button class="tab active" data-tab="user-cf">User-based CF（为你推荐）</button>
+            <button class="tab" data-tab="item-cf">Item-based CF（相似电影）</button>
+        </nav>
+
+        <!-- ======== User-based CF 面板 ======== -->
+        <section id="panel-user-cf" class="panel active">
+
+            <div class="card">
+                <h2>输入你的用户 ID，获取个性化推荐</h2>
+                <div class="form-row">
+                    <label>
+                        <span>用户 ID</span>
+                        <input type="number" id="user-id-input" placeholder="例如：1" min="1" max="610" value="1">
+                    </label>
+                    <label>
+                        <span>邻居数量 (K)</span>
+                        <input type="number" id="user-k-input" placeholder="30" min="5" max="100" value="30">
+                    </label>
+                    <label>
+                        <span>推荐数量</span>
+                        <input type="number" id="user-n-input" placeholder="10" min="1" max="50" value="10">
+                    </label>
+                    <button id="btn-user-recommend" class="btn-primary">获取推荐</button>
+                </div>
+            </div>
+
+            <div id="user-rated-section" class="card" style="display:none;">
+                <h3>你评分过的电影</h3>
+                <div id="user-rated-list" class="movie-grid"></div>
+            </div>
+
+            <div id="user-result-section" style="display:none;">
+                <div class="card">
+                    <h3>为你推荐的 Top-10 电影</h3>
+                    <div id="user-result-list" class="movie-grid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======== Item-based CF 面板 ======== -->
+        <section id="panel-item-cf" class="panel">
+
+            <div class="card">
+                <h2>输入你喜欢的电影，发现更多相似作品</h2>
+                <div class="form-row">
+                    <label>
+                        <span>电影名称（支持模糊搜索）</span>
+                        <input type="text" id="movie-name-input" placeholder="例如：Toy Story" value="Toy Story">
+                    </label>
+                    <label>
+                        <span>推荐数量</span>
+                        <input type="number" id="item-n-input" placeholder="10" min="1" max="50" value="10">
+                    </label>
+                    <button id="btn-item-recommend" class="btn-primary">查找相似电影</button>
+                </div>
+            </div>
+
+            <div id="item-result-section" style="display:none;">
+                <div class="card">
+                    <h3>与 "<span id="target-movie-name"></span>" 最相似的电影</h3>
+                    <div id="item-result-list" class="movie-grid"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>协同过滤推荐系统 &copy; 2026 | MovieLens ml-latest-small</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
